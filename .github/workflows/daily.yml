@@ -40,6 +40,11 @@ jobs:
           python -m pip install --upgrade pip
           pip install -r requirements.txt
 
+      - name: Verify EUserv TLS certificate
+        run: |
+          python -c "import certifi; print('CA bundle:', certifi.where())"
+          python -c "import requests; r=requests.get('https://support.euserv.com/index.iphp', timeout=20); print('EUserv HTTPS status:', r.status_code)"
+
       - name: Run EUserv renew script
         env:
           # 全局可选参数
