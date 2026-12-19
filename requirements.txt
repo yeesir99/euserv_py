@@ -6,3 +6,4 @@ lxml==6.0.2
 imap-tools
 python-dotenv
 numpy==1.26.4
+certifi>=2025.1.31
