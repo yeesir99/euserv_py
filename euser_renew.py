@@ -27,6 +27,7 @@ except ImportError:
 from PIL import Image
 import ddddocr
 import requests
+import certifi
 import requests.cookies
 from bs4 import BeautifulSoup
 from imap_tools import MailBox, AND
@@ -562,6 +563,8 @@ class EUserv:
     def __init__(self, config: AccountConfig):
         self.config = config
         self.session = requests.Session()
+        # Explicitly use certifi's maintained CA bundle for HTTPS verification.
+        self.session.verify = certifi.where()
         self.sess_id: Optional[str] = None
         self.c_id: Optional[str] = None
         os.makedirs(self.COOKIE_DIR, exist_ok=True)
