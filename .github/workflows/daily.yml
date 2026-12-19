@@ -2,7 +2,7 @@ name: EUserv Daily Renew
 
 on:
   schedule:
-    - cron: '37 12 * * *' # 北京时间 20:37（避开整点拥堵）
+    - cron: '0 0 18 * *' # 北京时间晚上8点（UTC 北京时区+8）
   workflow_dispatch:
 
 permissions:
